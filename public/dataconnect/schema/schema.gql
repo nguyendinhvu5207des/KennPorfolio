@@ -1,0 +1,45 @@
+type User @table {
+  email: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  firstName: String
+  lastName: String
+  publicProfile: Boolean
+}
+
+type Portfolio @table {
+  user: User!
+  title: String!
+  description: String!
+  createdAt: Timestamp!
+  profilePictureUrl: String
+  contactEmail: String
+  websiteUrl: String
+}
+
+type Section @table {
+  portfolio: Portfolio!
+  name: String!
+  order: Int!
+  contentType: String!
+  content: String
+  summary: String
+}
+
+type Project @table {
+  portfolio: Portfolio!
+  title: String!
+  description: String!
+  createdAt: Timestamp!
+  imageUrl: String
+  projectUrl: String
+  githubUrl: String
+  technologiesUsed: [String]
+}
+
+type Skill @table {
+  portfolio: Portfolio!
+  name: String!
+  level: String!
+  category: String
+}

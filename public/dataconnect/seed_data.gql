@@ -1,0 +1,92 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This operation is for demo purposes and is safe to expose.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      firstName: "demouser1",
+      lastName: "user1",
+      email: "demouser1@example.com",
+      passwordHash: "somehash1",
+      createdAt: "2024-04-26T00:00:00Z",
+      publicProfile: true
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      firstName: "demouser2",
+      lastName: "user2",
+      email: "demouser2@example.com",
+      passwordHash: "somehash2",
+      createdAt: "2024-04-26T00:00:00Z",
+      publicProfile: false
+    }
+  ])
+  portfolio_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440002",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      title: "Demo Portfolio 1",
+      description: "Example portfolio from demouser1",
+      createdAt: "2024-04-26T00:00:00Z",
+      contactEmail: "demouser1@example.com",
+      profilePictureUrl: "http://example.com/demouser1.jpg",
+      websiteUrl: "http://example.com/demouser1"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440003",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      title: "Demo Portfolio 2",
+      description: "Example portfolio from demouser2",
+      createdAt: "2024-04-26T00:00:00Z",
+      contactEmail: "demouser2@example.com",
+      profilePictureUrl: "http://example.com/demouser2.jpg",
+      websiteUrl: "http://example.com/demouser2"
+    }
+  ])
+  skill_insertMany(data: [
+    {
+      portfolioId: "650e8400-e29b-41d4-a716-446655440002",
+      name: "Firebase",
+      level: "Expert"
+    },
+    {
+      portfolioId: "650e8400-e29b-41d4-a716-446655440003",
+      name: "React",
+      level: "Intermediate"
+    }
+  ])
+  section_insertMany(data: [
+    {
+      portfolioId: "650e8400-e29b-41d4-a716-446655440002",
+      name: "About Me",
+      contentType: "text",
+      order: 1,
+      content: "I am a Firebase expert."
+    },
+    {
+      portfolioId: "650e8400-e29b-41d4-a716-446655440003",
+      name: "Projects",
+      contentType: "text",
+      order: 1,
+      content: "I have built several React projects."
+    }
+  ])
+   project_insertMany(data: [
+    {
+      portfolioId: "650e8400-e29b-41d4-a716-446655440002",
+      title: "Firebase Project 1",
+      description: "Example Firebase project",
+      createdAt: "2024-04-26T00:00:00Z",
+      githubUrl: "http://github.com/demouser1/firebase1",
+      imageUrl: "http://example.com/firebase1.jpg",
+      projectUrl: "http://example.com/firebase1"
+    },
+    {
+      portfolioId: "650e8400-e29b-41d4-a716-446655440003",
+      title: "React Project 1",
+      description: "Example React project",
+      createdAt: "2024-04-26T00:00:00Z",
+      githubUrl: "http://github.com/demouser2/react1",
+      imageUrl: "http://example.com/react1.jpg",
+      projectUrl: "http://example.com/react1"
+    }
+  ])
+}

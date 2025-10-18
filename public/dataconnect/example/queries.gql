@@ -1,0 +1,19 @@
+mutation CreateUser($email: String!, $firstName: String, $lastName: String, $passwordHash: String!, $publicProfile: Boolean) @auth(level: PUBLIC, insecureReason: "This mutation is safe to expose to the public") {
+  user_insert(data: {email: $email, firstName: $firstName, lastName: $lastName, passwordHash: $passwordHash, publicProfile: $publicProfile})
+}
+
+query GetPortfolioByUser($userId: UUID!) @auth(level: USER) {
+  portfolios(where: {userId: {eq: $userId}}) {
+    id
+    title
+    description
+  }
+}
+
+mutation CreateProject($portfolioId: UUID!, $description: String!, $githubUrl: String, $imageUrl: String, $projectUrl: String, $technologiesUsed: [String!], $title: String!) @auth(level: USER) {
+  project_insert(data: {portfolioId: $portfolioId, description: $description, githubUrl: $githubUrl, imageUrl: $imageUrl, projectUrl: $projectUrl, technologiesUsed: $technologiesUsed, title: $title})
+}
+
+mutation UpdateSectionOrder($id: UUID!, $order: Int!) @auth(level: USER) {
+  section_update(key: {id: $id}, data: {order: $order})
+}
